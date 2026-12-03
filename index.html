@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a1024" />
+  <title>Moonveil Sanctuary — Cozy 2D Farming, Homestead &amp; Ruins RPG (Android APK)</title>
+  <meta name="description" content="Download Moonveil Sanctuary v1.4.4 Alpha for Android. A cozy 2D survival farming RPG with 3D interactive preview, weather-mutated crops, Explorer Tents, Ancient Ruins, and LAN co-op." />
+  <meta property="og:title" content="Moonveil Sanctuary v1.4.4 Alpha — Android Download" />
+  <meta property="og:description" content="Cultivate weather-mutated crops, build cozy homesteads &amp; Explorer Tents, and solve 10 Ancient Ruins. Free Android APK (100.5 MB)." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kowaiiruju.github.io/moonveil-sanctuary-download/" />
+  <meta property="og:image" content="https://kowaiiruju.github.io/moonveil-sanctuary-download/img/hero-bg.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/png" href="img/favicon.png" />
+  <link rel="apple-touch-icon" href="img/app-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- Full-viewport Three.js 3D Night Sky (Twin Moons, Fireflies, Sakura Petals & Rune Cube) -->
+  <canvas id="bgCanvas" class="bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- Cozy Glassmorphism Top Bar -->
+  <nav class="topbar" aria-label="Primary navigation">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand">
+        <img src="img/favicon.png" alt="" width="30" height="30" class="brand-icon" />
+        <span>Moonveil</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#diorama">3D Island</a>
+        <a href="#world">World</a>
+        <a href="#cast">Cast</a>
+        <a href="#install">Install</a>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" class="ost-btn" id="ostToggle" aria-pressed="false" title="Toggle Sanctuary OST">
+          <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="ost-label">OST</span>
+        </button>
+        <a
+          class="btn-nav-dl"
+          href="https://github.com/KowaiiRuju/moonveil-sanctuary-download/releases/download/v1.4.4/moonveil_alpha_1.4.4.apk"
+          download="moonveil_alpha_1.4.4.apk"
+        >
+          Get APK
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero" id="top">
+    <div class="hero-backdrop" aria-hidden="true"></div>
+    <div class="hero-vignette" aria-hidden="true"></div>
+
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="hero-badge-row">
+          <img src="img/app-icon.png" alt="Moonveil Sanctuary app icon" width="72" height="72" class="app-icon" />
+          <div class="badge-stack">
+            <span class="version-pill"><span class="pulse-dot"></span> v1.4.4 Alpha &bull; Android</span>
+            <span class="sub-pill">Offline Solo + Wi-Fi LAN Co-op</span>
+          </div>
+        </div>
+
+        <h1 class="hero-title">
+          Grow Under <span class="gold-grad">Twin Moons</span>
+        </h1>
+
+        <p class="hero-tagline">
+          Cultivate weather-mutated crops, build cozy homesteads &amp; Explorer Tents, and uncover 10 Ancient Ruin Chambers in a handcrafted 2D top-down RPG built for touch.
+        </p>
+
+        <div class="hero-cta-group" id="heroCta">
+          <a
+            class="btn btn-primary btn-download shimmer-btn"
+            href="https://github.com/KowaiiRuju/moonveil-sanctuary-download/releases/download/v1.4.4/moonveil_alpha_1.4.4.apk"
+            download="moonveil_alpha_1.4.4.apk"
+          >
+            <i data-lucide="download" class="icon-20"></i>
+            <span>Download APK</span>
+            <span class="btn-size">100.5 MB</span>
+          </a>
+
+          <a class="btn btn-glass" href="#diorama">
+            <i data-lucide="box" class="icon-18"></i>
+            <span>Explore 3D Island</span>
+          </a>
+        </div>
+
+        <div class="specs-strip" aria-label="Build specifications">
+          <div class="spec-item">
+            <span class="spec-label">Platform</span>
+            <span class="spec-val">Android 7.0+</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">Build</span>
+            <span class="spec-val">v1.4.4 (19)</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">Size</span>
+            <span class="spec-val">100.5 MB</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">ABI</span>
+            <span class="spec-val">arm64 / v7a</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3D Perspective Tilting Android Phone Mockup -->
+      <div class="hero-stage">
+        <div class="phone-tilt-wrap" id="phoneMockup">
+          <div class="phone-frame">
+            <div class="phone-notch"></div>
+            <img
+              src="img/screen-homestead.jpg"
+              alt="Moonveil Sanctuary live gameplay on Android"
+              class="phone-screen"
+            />
+            <div class="phone-glare" aria-hidden="true"></div>
+          </div>
+
+          <div class="float-chip chip-top">
+            <i data-lucide="sprout" class="icon-16"></i>
+            <span>14+ Crops &amp; Mutations</span>
+          </div>
+          <div class="float-chip chip-bottom">
+            <i data-lucide="sparkles" class="icon-16"></i>
+            <span>40+ Buildings &amp; Tents</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Interactive 3D Floating Sanctuary Island Diorama -->
+    <section class="section" id="diorama">
+      <div class="container">
+        <div class="section-head reveal-up">
+          <span class="eyebrow">Interactive WebGL 3D</span>
+          <h2>Your Pocket Sanctuary Island</h2>
+          <p class="section-sub">Drag to orbit 360&deg; &bull; Switch between Moonlit Night &amp; Sunny Spring</p>
+        </div>
+
+        <div class="diorama-card reveal-up">
+          <div class="diorama-stage" id="dioramaStage">
+            <canvas id="dioramaCanvas" class="diorama-canvas"></canvas>
+            <div class="drag-pill" aria-hidden="true">
+              <i data-lucide="move-3d" class="icon-16"></i>
+              <span>Drag to rotate 360&deg;</span>
+            </div>
+          </div>
+
+          <div class="diorama-bar">
+            <div class="mode-switch" role="group" aria-label="Island lighting mode">
+              <button type="button" class="mode-btn active" data-mode="night" id="modeNightBtn">
+                <i data-lucide="moon-star" class="icon-16"></i>
+                <span>Moonlit Night</span>
+              </button>
+              <button type="button" class="mode-btn" data-mode="day" id="modeDayBtn">
+                <i data-lucide="sun" class="icon-16"></i>
+                <span>Sunny Spring</span>
+              </button>
+            </div>
+
+            <div class="diorama-tools">
+              <button type="button" class="tool-btn active" id="toggleSpinBtn" aria-pressed="true">
+                <i data-lucide="refresh-cw" class="icon-16"></i>
+                <span>Spin</span>
+              </button>
+              <button type="button" class="tool-btn" id="resetCamBtn">
+                <i data-lucide="crosshair" class="icon-16"></i>
+                <span>Reset</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Gameplay Screenshots Carousel / Bento -->
+    <section class="section" id="world">
+      <div class="container">
+        <div class="section-head reveal-up">
+          <span class="eyebrow">Real In-Game Captures</span>
+          <h2>Inside the Valley</h2>
+          <p class="section-sub">Swipe through screenshots &bull; Tap any frame to inspect full-screen</p>
+        </div>
+
+        <div class="carousel" id="screenshotCarousel" role="region" aria-label="Gameplay screenshots">
+          <figure class="shot-card reveal-up">
+            <button type="button" class="shot-btn" data-full="img/screen-homestead.jpg" data-caption="Homestead courtyard, 4-animation Sanctuary Water Pool &amp; 14-species farm">
+              <img src="img/screen-homestead.jpg" alt="Moonveil Sanctuary homestead with animated water pool, tent, crafting stations, and fully grown crops" loading="lazy" />
+            </button>
+            <figcaption>Homestead, Sanctuary Pool &amp; 14-Crop Farm</figcaption>
+          </figure>
+
+          <figure class="shot-card reveal-up">
+            <button type="button" class="shot-btn" data-full="img/screen-seasons.jpg" data-caption="Cozy HUD &amp; seasonal weather cycles across Spring, Summer, Autumn &amp; Winter">
+              <img src="img/screen-seasons.jpg" alt="Moonveil Sanctuary seasonal weather and HUD showcase" loading="lazy" />
+            </button>
+            <figcaption>Four Seasons &amp; Dynamic Weather</figcaption>
+          </figure>
+
+          <figure class="shot-card reveal-up">
+            <button type="button" class="shot-btn" data-full="img/screen-ruins.jpg" data-caption="Ancient Ruin puzzle chambers with 3D rune cubes and resonance plates">
+              <img src="img/screen-ruins.jpg" alt="Ancient Ruin chamber puzzle with pushable 3D stone rune cubes" loading="lazy" />
+            </button>
+            <figcaption>10 Ancient Ruin Puzzle Chambers</figcaption>
+          </figure>
+
+          <figure class="shot-card reveal-up">
+            <button type="button" class="shot-btn" data-full="img/screen-bag.jpg" data-caption="Blessed tools, rare seeds, relics &amp; cozy backpack UI">
+              <img src="img/screen-bag.jpg" alt="Moonveil Sanctuary backpack UI showing Blessed tools and relics" loading="lazy" />
+            </button>
+            <figcaption>Blessed Tools, Relics &amp; Crafting Gear</figcaption>
+          </figure>
+        </div>
+
+        <div class="carousel-dots" id="carouselDots" aria-hidden="true">
+          <span class="dot active"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seed-Keepers & VEIL Sub-Core Cast -->
+    <section class="section" id="cast">
+      <div class="container">
+        <div class="section-head reveal-up">
+          <span class="eyebrow">Characters &amp; Guide</span>
+          <h2>Meet the Seed-Keepers</h2>
+          <p class="section-sub">Choose your keeper and awaken Sub-Core VEIL across Hidden Floor #00</p>
+        </div>
+
+        <div class="cast-grid">
+          <article class="cast-card tilt-card reveal-up">
+            <div class="cast-avatar-wrap">
+              <img src="img/portrait-boy.png" alt="Male Seed-Keeper portrait" width="128" height="128" loading="lazy" />
+            </div>
+            <span class="role-tag">Seed-Keeper</span>
+            <h3>Valley Pioneer</h3>
+            <p>Arrives with a rusted hoe and a seed pouch, ready to restore overgrown loam, smelt Mystrile tools, and brave Astral Squalls.</p>
+          </article>
+
+          <article class="cast-card tilt-card reveal-up">
+            <div class="cast-avatar-wrap">
+              <img src="img/portrait-girl.png" alt="Female Seed-Keeper portrait" width="128" height="128" loading="lazy" />
+            </div>
+            <span class="role-tag">Seed-Keeper</span>
+            <h3>Sanctuary Botanist</h3>
+            <p>Cultivates rare Golden, Shocked, Chilled, and Wet crop mutations while brewing Herbal Medicine in cozy Explorer Tents.</p>
+          </article>
+
+          <article class="cast-card tilt-card reveal-up">
+            <div class="cast-avatar-wrap veil-glow">
+              <img src="img/veil-crest.png" alt="VEIL Sub-Core Crest" width="128" height="128" loading="lazy" />
+            </div>
+            <span class="role-tag veil-tag">AI Sub-Core</span>
+            <h3>VEIL [Sub-Core]</h3>
+            <p>Your ancient valley companion guiding quests, tracking Kaelen's 8 Journal pages, and harmonizing all 10 Ruin seals.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bento Features -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head reveal-up">
+          <span class="eyebrow">Built for Mobile</span>
+          <h2>Everything in Your Pocket</h2>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card tilt-card reveal-up">
+            <div class="feature-badge"><i data-lucide="sprout" class="icon-22"></i></div>
+            <h3>Weather-Mutated Farming</h3>
+            <p>Grow 14 crop and flower species. Rain, lightning, and frost spark rare Golden, Shocked, Chilled, and Wet variants.</p>
+          </article>
+
+          <article class="feature-card tilt-card reveal-up">
+            <div class="feature-badge"><i data-lucide="tent" class="icon-22"></i></div>
+            <h3>Homestead &amp; Explorer Tents</h3>
+            <p>Craft Workbenches, Furnaces, Anvils, Cooking Pots, and 4-animation Water Pools — or furnish your sheltered Tent interior.</p>
+          </article>
+
+          <article class="feature-card tilt-card reveal-up">
+            <div class="feature-badge"><i data-lucide="compass" class="icon-22"></i></div>
+            <h3>10 Ancient Ruin Chambers</h3>
+            <p>Push 3D rune cubes onto resonance plates to earn Relic Seals, Sanctuary Blessings, and permanent Energy upgrades.</p>
+          </article>
+
+          <article class="feature-card tilt-card reveal-up">
+            <div class="feature-badge"><i data-lucide="wifi" class="icon-22"></i></div>
+            <h3>Offline Solo &amp; LAN Co-op</h3>
+            <p>Zero internet needed for solo adventures, or host a local Wi-Fi Waystone session to farm and trade with friends.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Step Install Guide -->
+    <section class="section" id="install">
+      <div class="container">
+        <div class="section-head reveal-up">
+          <span class="eyebrow">Android Sideload</span>
+          <h2>Install in Under a Minute</h2>
+        </div>
+
+        <ol class="steps-list">
+          <li class="step-card reveal-up">
+            <span class="step-num">1</span>
+            <div>
+              <h3>Download the APK</h3>
+              <p>Tap <strong>Download APK (100.5 MB)</strong> to save <code>moonveil_alpha_1.4.4.apk</code> directly from GitHub Releases.</p>
+            </div>
+          </li>
+          <li class="step-card reveal-up">
+            <span class="step-num">2</span>
+            <div>
+              <h3>Allow Unknown Apps</h3>
+              <p>Open the APK from your notifications or Files app, and allow <em>Install unknown apps</em> if Android prompts you.</p>
+            </div>
+          </li>
+          <li class="step-card reveal-up">
+            <span class="step-num">3</span>
+            <div>
+              <h3>Launch &amp; Play</h3>
+              <p>Tap <strong>Install</strong>, open <strong>Moonveil Sanctuary</strong>, and create your Seed-Keeper profile!</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- What's New Parchment Card -->
+    <section class="section" id="whats-new">
+      <div class="container">
+        <div class="parchment-card reveal-up">
+          <div class="parchment-head">
+            <h2>What's New in v1.4.4</h2>
+            <span class="tag">Latest Alpha</span>
+          </div>
+          <ul class="changelog">
+            <li><strong>4-Animation Sanctuary Water Pool:</strong> 12 FPS directional pond cycles with koi leaps, lotus blooms, and bamboo surges.</li>
+            <li><strong>Ancient Ruin Polish:</strong> 3D rune-cube boulders, smooth corridor pushing, and ESC/back exit confirmation inside ruins.</li>
+            <li><strong>Tent &amp; Crafting Flow:</strong> Press <strong>E</strong> / Interact in Explorer Tents to rest or exit; crafting placeable structures auto-closes into placement mode.</li>
+            <li><strong>UI &amp; Gathering Fixes:</strong> Field Stone vs. Mineral Stone pickup fix, restored Workbench pocket recipe, and clean red <strong>X</strong> modal close buttons.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="checksum-box">
+        <span class="checksum-label">APK SHA-256 Verification Checksum</span>
+        <div class="checksum-row">
+          <code id="sha256Text">1C85F2EEB032FF33B55B7CEDECD2F6CD4530CC542BF7F6F1944C077E52DE843B</code>
+          <button type="button" class="btn-mini" id="copyShaBtn">Copy</button>
+        </div>
+      </div>
+
+      <div class="footer-actions">
+        <button type="button" class="btn-mini" id="sharePageBtn">
+          <i data-lucide="share-2" class="icon-14"></i>
+          <span>Share Link</span>
+        </button>
+        <a class="btn-mini" href="https://github.com/KowaiiRuju/moonveil-sanctuary-download/releases/tag/v1.4.4" target="_blank" rel="noopener">
+          <i data-lucide="external-link" class="icon-14"></i>
+          <span>GitHub Release</span>
+        </a>
+      </div>
+
+      <p class="footer-meta">
+        Package: <code>com.ruju.cutie</code> &bull; Built with Godot 4.7.2 &bull; 3D WebGL by Three.js
+      </p>
+    </div>
+  </footer>
+
+  <!-- Sticky Mobile Bottom Download Bar -->
+  <div class="sticky-bar" id="stickyBar" aria-hidden="true">
+    <div class="sticky-info">
+      <img src="img/favicon.png" alt="" width="36" height="36" class="sticky-icon" />
+      <div class="sticky-text">
+        <strong>Moonveil Sanctuary</strong>
+        <span>v1.4.4 &bull; 100.5 MB APK</span>
+      </div>
+    </div>
+    <a
+      class="btn btn-primary sticky-btn shimmer-btn"
+      href="https://github.com/KowaiiRuju/moonveil-sanctuary-download/releases/download/v1.4.4/moonveil_alpha_1.4.4.apk"
+      download="moonveil_alpha_1.4.4.apk"
+    >
+      <i data-lucide="download" class="icon-18"></i>
+      <span>Download</span>
+    </a>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Screenshot preview">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close preview">&times;</button>
+    <img id="lightboxImg" src="" alt="" />
+    <p id="lightboxCaption"></p>
+  </div>
+
+  <audio id="ostAudio" loop preload="none" src="audio/bgm_menu.ogg"></audio>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
